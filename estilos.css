@@ -1,0 +1,238 @@
+/* Identidad visual del periódico */
+:root {
+  --papel: #f4f0e6;
+  --tinta: #242424;
+  --acento: #943b30;
+  --texto-secundario: #555047;
+  --tarjeta: #fffdf7;
+}
+
+/* Control uniforme de las dimensiones */
+* {
+  box-sizing: border-box;
+}
+
+/* Estilos generales del periódico */
+body {
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: Georgia, "Times New Roman", serif;
+  margin: 0;
+}
+
+/* Encabezado editorial */
+header {
+  text-align: center;
+  padding: 30px 20px;
+  border-bottom: 4px double var(--tinta);
+}
+
+header h1 {
+  font-size: 64px;
+  margin: 0;
+  letter-spacing: -2px;
+}
+
+.subtitulo {
+  color: var(--acento);
+  font-size: 16px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 10px 0 0;
+}
+
+/* Contenedor principal de artículos */
+main {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+/* Distribución de los controles del periódico */
+.barra-herramientas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--tinta);
+}
+
+/*Botón de actualización de noticias*/
+#actualizar {
+  background: var(--acento);
+  color: var(--papel);
+  font-family: "Arial", sans-serif;
+  font-size: 14px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#actualizar:hover {
+  background: #783027;
+}
+
+#actualizar:active {
+  background: #5c241f;
+}
+
+/* Mensajes sobre el estado de la aplicación */
+#estado {
+  color: var(--texto-secundario);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  padding: 10px 0;
+}
+
+footer {
+  text-align: center;
+  border-top: 1px solid var(--tinta);
+  color: var(--texto-secundario);
+  font-size: 14px;
+  padding: 20px;
+}
+
+/* Distribución editorial de las noticias */
+#noticias {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+.noticia:first-child {
+  grid-column: span 2;
+}
+
+.noticia:first-child img {
+  height: 320px;
+}
+
+.noticia:first-child h3 {
+  font-size: 32px;
+}
+
+/* Contenedor individual de cada noticia */
+.noticia {
+  background: var(--tarjeta);
+  border-bottom: 2px solid var(--tinta);
+  overflow: hidden;
+}
+
+/* Fotografías de los artículos */
+.noticia img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Espacio interior de la noticia */
+.contenido-noticia {
+  padding: 20px;
+}
+
+/* Fuente de los titulares */
+.fuente {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+
+/* Título de la noticia */
+.noticia h3 {
+  font-size: 24px;
+  margin: 10px 0px;
+}
+
+.noticia a {
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.noticia a:hover {
+  color: var(--acento);
+  text-decoration: underline;
+}
+
+.descripcion {
+  color: var(--texto-secundario);
+  line-height: 1.6;
+}
+
+.noticia time {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: var(--texto-secundario);
+  margin-top: 10px;
+}
+
+/* Apariencia del botón de actualización */
+#actualizar:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Alternativa para fotografías no disponibles */
+.imagen-no-disponible {
+  width: 100%;
+  height: 220px;
+  background: #e5dfd2;
+  color: var(--texto-secundario);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.noticia:first-child .imagen-no-disponible {
+  height: 320px;
+}
+
+/* Adaptación a tabletas */
+@media (max-width: 900px) {
+  #noticias {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Adaptación a teléfonos móviles */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 44px;
+  }
+
+  main {
+    margin: 15px auto;
+    padding: 15px;
+  }
+
+  #noticias {
+    grid-template-columns: 1fr;
+  }
+
+  .noticia:first-child {
+    grid-column: span 1;
+  }
+
+  .noticia:first-child img {
+    height: 220px;
+  }
+
+  .noticia:first-child h3 {
+    font-size: 24px;
+  }
+
+  .barra-herramientas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .noticia:first-child .imagen-no-disponible {
+    height: 220px;
+  }
+}

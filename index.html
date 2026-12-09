@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TheDaily</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <header>
+      <h1>The Daily</h1>
+      <p class="subtitulo">Space &amp; Science</p>
+    </header>
+
+    <main>
+      <!-- Barra de herramientas -->
+      <div class="barra-herramientas">
+        <h2>Últimas Noticias</h2>
+        <button type="button" id="actualizar">Actualizar noticias</button>
+      </div>
+
+      <!-- Estado de la aplicación -->
+      <p id="estado" role="status"></p>
+
+      <!-- Aquí se insertarán las noticias -->
+      <section id="noticias" aria-label="Noticias recientes"></section>
+    </main>
+
+    <footer>
+      <p>The Daily | Proyecto académico UVEG.</p>
+    </footer>
+  </body>
+</html>
